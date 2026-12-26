@@ -21,17 +21,39 @@ The installer checks the download's SHA-256 checksum, app signature, bundle
 identifier and version. It installs `~/Applications/Utter.app` and links
 `~/.local/bin/utter-update` to the updater inside the app.
 
-## Update
+## Update Utter
 
-Quit Utter from the menu bar, then run this in Terminal.
+### One-time setup
 
-```bash
-~/.local/bin/utter-update
+If you installed by dragging the app in Finder, run the [Terminal installer](#install-in-terminal)
+once to get the update command.
+
+After installing, paste this block into Terminal. It lets you type
+`utter-update` in this window and future windows using the default macOS
+shell (zsh). Skip it if `utter-update` already works.
+
+```zsh
+if ! command -v utter-update >/dev/null; then
+  printf '\n%s\n' 'export PATH="$PATH:$HOME/.local/bin"' >> ~/.zshrc
+  export PATH="$PATH:$HOME/.local/bin"
+fi
 ```
 
-If `~/.local/bin` is already on your PATH, just type `utter-update`.
-The command checks GitHub when you run it and skips the download if you're
-current. Utter does not check for updates in the background.
+### Every time you want to update
+
+1. Click the waveform in the menu bar and choose **Quit**.
+2. Open Terminal, type the command below and press Return.
+
+```zsh
+utter-update
+```
+
+Utter opens automatically after installing a new version. If Terminal says
+you're already up to date, reopen Utter from your Applications folder.
+
+**Seeing “command not found”?** Run `~/.local/bin/utter-update` instead.
+This also works if you prefer to skip the one-time setup. If the file is
+missing, run the [Terminal installer](#install-in-terminal) again.
 
 ## Install in Finder
 
